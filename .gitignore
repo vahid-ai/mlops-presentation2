@@ -1,5 +1,7 @@
 node_modules/
 .mermaid-check/
+.pycache/
+__pycache__/
 
 # macOS
 .DS_Store

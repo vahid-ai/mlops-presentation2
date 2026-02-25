@@ -1,0 +1,12 @@
+{
+  "name": "mlops-presentation",
+  "version": "1.0.0",
+  "description": "MLOps Presentation with Reveal.js",
+  "scripts": {
+    "start": "npx serve .",
+    "serve": "npx serve ."
+  },
+  "dependencies": {
+    "reveal.js": "^5.2.1"
+  }
+}

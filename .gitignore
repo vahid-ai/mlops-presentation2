@@ -1,0 +1,5 @@
+node_modules/
+.mermaid-check/
+
+# macOS
+.DS_Store

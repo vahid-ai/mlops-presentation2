@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>The Future of Machine Learning: An Introduction to MLOps</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.0.4/reset.min.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.0.4/reveal.min.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.0.4/theme/black.min.css" id="theme">
+        <style>
+            /* Make sure mermaid diagrams fit within slides and look nice on dark theme */
+            .mermaid {
+                margin: 20px auto;
+                text-align: center;
+                background-color: rgba(255, 255, 255, 0.9); /* Add light background for better contrast if needed, or stick to dark theme */
+                border-radius: 8px;
+                padding: 10px;
+            }
+        </style>
+	</head>
+	<body>
+		<div class="reveal">
+			<div class="slides">
+				<section data-markdown="presentation.md" 
+				         data-separator="^\r?\n---\r?\n$" 
+				         data-separator-vertical="^\r?\n--\r?\n$">
+				</section>
+			</div>
+		</div>
+
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.0.4/reveal.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.0.4/plugin/markdown/markdown.js"></script>
+		<!-- Mermaid API -->
+		<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+		<script>
+			Reveal.initialize({
+				hash: true,
+				plugins: [ RevealMarkdown ]
+			}).then(() => {
+                // Initialize Mermaid with dark theme to match Reveal's black theme
+                mermaid.initialize({ startOnLoad: false, theme: 'default' });
+
+                // Find all code blocks that have the mermaid language
+                const mermaidBlocks = document.querySelectorAll('.reveal .slides section code.language-mermaid');
+                
+                mermaidBlocks.forEach((block, index) => {
+                    const content = block.textContent;
+                    const div = document.createElement('div');
+                    div.className = 'mermaid';
+                    div.textContent = content;
+                    
+                    const pre = block.parentNode;
+                    pre.parentNode.replaceChild(div, pre);
+                });
+                
+                // Render the diagrams
+                mermaid.run({
+                    nodes: document.querySelectorAll('.mermaid')
+                });
+            });
+		</script>
+	</body>
+</html>
